@@ -1,0 +1,110 @@
+LaraBookstore - Manual tasks and useful info
+============================================
+
+This file lists the manual (non-automatic) things you may want to do
+for this project, beyond the basic "how to run" steps.
+
+
+1. Default login accounts created by the seeder
+-----------------------------------------------
+If you run:
+
+    php artisan migrate --seed
+
+or:
+
+    php artisan migrate
+    php artisan db:seed
+
+the DatabaseSeeder will create two users for you:
+
+1) Admin user
+   - Email:    admin@bookstore.local
+   - Password: password
+   - Role:     admin
+
+2) Test customer
+   - Email:    customer@bookstore.local
+   - Password: password
+   - Role:     customer
+
+Use the **admin** account to:
+  - Log in
+  - Create / edit / delete products
+  - Manage the catalog
+
+Use the **customer** account to:
+  - Log in as a regular shopper
+  - Add items to cart
+  - Place orders and write reviews
+
+
+2. If you change database credentials
+-------------------------------------
+Whenever you change DB_USERNAME or DB_PASSWORD in `.env`:
+
+1. Make sure the user actually exists in MySQL and has rights:
+   - Example SQL:
+       CREATE USER 'larabook_user'@'localhost' IDENTIFIED BY 'StrongPasswordHere!';
+       GRANT ALL PRIVILEGES ON larabookstore.* TO 'larabook_user'@'localhost';
+       FLUSH PRIVILEGES;
+
+2. Update `.env`:
+       DB_USERNAME=larabook_user
+       DB_PASSWORD=StrongPasswordHere!
+
+3. Clear config cache (just to be safe):
+       php artisan config:clear
+
+
+3. If you ever revert back to SQLite (not recommended here)
+-----------------------------------------------------------
+This project is set up for MySQL. If you absolutely need SQLite:
+
+1. Change in `.env`:
+       DB_CONNECTION=sqlite
+       # Remove / comment DB_HOST, DB_PORT, DB_DATABASE, etc.
+
+2. Create the sqlite file if it does not exist:
+       database/database.sqlite
+
+3. Run migrations again:
+       php artisan migrate:fresh --seed
+
+But for this bookstore, **stick with MySQL and the `larabookstore` database**
+unless you know exactly why you are switching.
+
+
+4. Regenerating assets after CSS/JS changes
+-------------------------------------------
+Any time you change files in:
+  - `resources/css/`
+  - `resources/js/`
+  - `resources/views/`
+
+You should have the dev server running so the UI updates:
+
+    npm run dev
+
+If you previously built with:
+
+    npm run build
+
+and things look outdated, just run `npm run dev` again for local development.
+
+
+5. If navigation or pages look wrong
+------------------------------------
+If you change routes or views and the browser still shows an old version:
+
+1. Clear Laravel caches:
+       php artisan route:clear
+       php artisan view:clear
+       php artisan config:clear
+
+2. Stop and restart:
+       npm run dev
+       php artisan serve
+
+3. Hard-refresh the browser (Ctrl+F5).
+

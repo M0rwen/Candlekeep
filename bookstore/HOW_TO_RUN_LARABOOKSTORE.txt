@@ -1,0 +1,233 @@
+LaraBookstore - Step-by-step setup and run guide (beginner friendly)
+===================================================================
+
+This guide assumes you are on Windows, have PHP, Composer, Node.js, and MySQL
+installed (for example via XAMPP or WAMP), and that this project lives in:
+
+    e:\AO3\bookstore
+
+If your folder is different, just adjust the paths accordingly.
+
+
+1. Start MySQL and create the "larabookstore" database
+------------------------------------------------------
+1. Make sure your MySQL server is running:
+   - If you use XAMPP, open the XAMPP Control Panel and click "Start" next to MySQL.
+   - If you use another stack, start its MySQL service.
+
+2. Open a MySQL client:
+   - You can use phpMyAdmin (from XAMPP), MySQL Workbench, or the mysql command-line tool.
+
+3. Create the database named EXACTLY "larabookstore":
+   - In SQL:
+       CREATE DATABASE larabookstore CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+4. Optionally create a dedicated MySQL user (if you don't want to use "root"):
+   - Example (replace 'StrongPasswordHere!' with your own strong password):
+       CREATE USER 'larabook_user'@'localhost' IDENTIFIED BY 'StrongPasswordHere!';
+       GRANT ALL PRIVILEGES ON larabookstore.* TO 'larabook_user'@'localhost';
+       FLUSH PRIVILEGES;
+
+
+2. Configure Laravel to use MySQL instead of SQLite
+---------------------------------------------------
+This project already includes a .env file at:
+
+    e:\AO3\bookstore\.env
+
+Open it in a text editor and check these lines (they should already be present
+from this setup, but verify and adjust the username/password to your MySQL):
+
+    APP_NAME=LaraBookstore
+    APP_ENV=local
+    APP_DEBUG=true
+    APP_URL=http://localhost
+
+    DB_CONNECTION=mysql
+    DB_HOST=127.0.0.1
+    DB_PORT=3306
+    DB_DATABASE=larabookstore
+    DB_USERNAME=root
+    DB_PASSWORD=
+
+- If you created a custom user earlier, change:
+    DB_USERNAME=larabook_user
+    DB_PASSWORD=StrongPasswordHere!
+
+IMPORTANT:
+- Make sure DB_CONNECTION is "mysql" (not "sqlite").
+- Make sure DB_DATABASE is exactly "larabookstore" (matches the database you created).
+
+
+3. Generate the Laravel APP_KEY
+-------------------------------
+The APP_KEY is used for encryption and must be set once.
+
+1. Open a terminal / PowerShell window.
+2. Change directory into the project:
+
+       cd e:\AO3\bookstore
+
+3. Run:
+
+       php artisan key:generate
+
+4. This command will update the APP_KEY in your .env file automatically.
+
+
+4. Install PHP and JS dependencies (only once per machine or when you clone)
+---------------------------------------------------------------------------
+From the same e:\AO3\bookstore folder:
+
+1. Install PHP dependencies with Composer:
+
+       composer install
+
+2. Install JavaScript dependencies with npm:
+
+       npm install
+
+
+5. Run database migrations (and seeders if you have them)
+---------------------------------------------------------
+With MySQL running and the database configured, run:
+
+    cd e:\AO3\bookstore
+
+1. Run all migrations:
+
+       php artisan migrate
+
+   This creates the users, products, orders, roles, sessions, cache, and other tables.
+
+2. If you have seeders (this project includes seeders), you can populate sample data:
+
+       php artisan db:seed
+
+   Or to run a specific seeder class:
+
+       php artisan db:seed --class=DatabaseSeeder
+
+If you see SQL errors like:
+  - "SQLSTATE[HY000] [1049] Unknown database 'larabookstore'"
+    -> The database does not exist; go back to step 1 and create it.
+
+  - "SQLSTATE[HY000] [1045] Access denied for user..."
+    -> The DB_USERNAME / DB_PASSWORD in .env does not match a real MySQL user.
+       Fix the credentials or create a matching user in MySQL.
+
+
+6. Compile frontend assets (CSS/JS)
+-----------------------------------
+The UI uses Vite and Tailwind CSS.
+
+For development (auto-rebuild on change):
+
+    cd e:\AO3\bookstore
+    npm run dev
+
+Keep this running in a terminal while you work. It will compile the CSS (including
+the maroon/cream/white theme and Lucida Sans / Georgia fonts).
+
+For a one-time production build:
+
+    npm run build
+
+
+7. Run the Laravel development server
+-------------------------------------
+In another terminal window (while npm run dev is still running), from:
+
+    cd e:\AO3\bookstore
+
+run:
+
+    php artisan serve
+
+By default this serves your site at:
+
+    http://127.0.0.1:8000
+
+Open this URL in your browser.
+
+You should see the bookstore UI (not the default Laravel welcome page).
+
+If you still see the Laravel welcome page:
+-----------------------------------------
+1. Confirm you are in the correct project directory:
+   - The command prompt should show something like:
+       e:\AO3\bookstore>
+   NOT just:
+       e:\AO3>
+
+2. Stop any other "php artisan serve" processes from other Laravel projects.
+   - Close their terminal windows or CTRL+C them.
+   - Then re-run:
+       php artisan serve
+
+3. Clear Laravel caches just in case:
+
+       php artisan route:clear
+       php artisan config:clear
+       php artisan view:clear
+
+   Then refresh the browser.
+
+
+8. Logging in and using the bookstore
+-------------------------------------
+Depending on your seeders, you may have admin or demo users pre-created.
+If not, you can:
+
+1. Register a new account via the "Register" link.
+2. Log in.
+3. Browse the "Books" (Products), add items to the Cart, and place Orders.
+
+The navigation bar at the top (maroon background) includes:
+  - "LaraBookstore" logo in Georgia font
+  - "Books" (product listing)
+  - "Orders" (when logged in)
+  - "Cart" (with an item count badge)
+
+
+9. Common SQL error fixes
+-------------------------
+- "SQLSTATE[HY000] [2002] No such file or directory" or "Connection refused":
+  -> MySQL is not running, or DB_HOST/DB_PORT are wrong.
+     - Start MySQL (XAMPP Control Panel -> MySQL -> Start).
+     - Use DB_HOST=127.0.0.1 and DB_PORT=3306 in .env.
+
+- "Base table or view not found" for any table:
+  -> You have not run migrations, or they failed.
+     - Run:
+         php artisan migrate
+     - Check the output for errors.
+
+- "SQLSTATE[42S02]" on sessions or cache:
+  -> Session or cache tables are missing. Migrations above will create them.
+
+
+10. Quick checklist summary
+---------------------------
+1. Start MySQL.
+2. Create database "larabookstore".
+3. Edit .env:
+   - DB_CONNECTION=mysql
+   - DB_DATABASE=larabookstore
+   - DB_USERNAME=your_mysql_user
+   - DB_PASSWORD=your_mysql_password
+4. From e:\AO3\bookstore:
+   - composer install
+   - npm install
+   - php artisan key:generate
+   - php artisan migrate
+   - php artisan db:seed   (optional but recommended)
+   - npm run dev
+   - php artisan serve
+5. Visit http://127.0.0.1:8000 in your browser.
+
+If anything goes wrong, carefully re-check:
+  - The database name and credentials in .env
+  - That you are running commands from the e:\AO3\bookstore folder
+  - That MySQL is running
+
