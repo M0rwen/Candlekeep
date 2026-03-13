@@ -1,20 +1,93 @@
 @extends('layouts.app')
 
-@section('title', 'Search Results')
+@section('title', 'Search Results – Candlekeep Bookstore')
+
+@push('styles')
+<style>
+.ck-book-card {
+    background: var(--cream);
+    border: 1.5px solid var(--parchment);
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+.ck-book-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 36px rgba(109,35,35,0.15) !important;
+}
+.ck-book-card .cover-wrap { height: 220px; overflow: hidden; background: #e8d9c0; }
+.ck-book-card .cover-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+.ck-book-card:hover .cover-wrap img { transform: scale(1.05); }
+.ck-book-card .card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; }
+.ck-book-card .book-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--burgundy);
+    font-size: 0.97rem;
+    line-height: 1.35;
+    margin-bottom: 3px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.ck-book-card .book-author { color: var(--crimson); font-size: 0.82rem; font-weight: 500; }
+.ck-book-card .book-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--parchment);
+    padding-top: 10px;
+    margin-top: auto;
+}
+.ck-book-card .book-price { font-weight: 700; color: var(--crimson); font-size: 1.05rem; }
+.ck-book-card .btn-view {
+    background: var(--crimson); color: var(--cream);
+    font-size: 0.82rem; font-weight: 600; border: none;
+    border-radius: 20px; padding: 5px 14px;
+    transition: all 0.2s ease; text-decoration: none;
+}
+.ck-book-card .btn-view:hover { background: var(--burgundy); transform: translateY(-1px); }
+</style>
+@endpush
 
 @section('content')
-<div class="container py-5">
-    <div class="row mb-4">
-        <div class="col-12">
-            <h1>Search Results</h1>
-            <p class="text-muted">Showing results for: "{{ $query }}"</p>
-        </div>
+<div style="background:linear-gradient(135deg,var(--burgundy),var(--crimson));padding:40px 0 32px;color:var(--cream);">
+    <div class="container">
+        <nav aria-label="breadcrumb" class="mb-2">
+            <ol class="breadcrumb mb-0" style="font-size:0.83rem;">
+                <li class="breadcrumb-item"><a href="{{ route('home') }}" style="color:var(--parchment);">Home</a></li>
+                <li class="breadcrumb-item"><a href="{{ route('products.index') }}" style="color:var(--parchment);">Books</a></li>
+                <li class="breadcrumb-item active" style="color:var(--cream);">Search</li>
+            </ol>
+        </nav>
+        <h1 style="font-size:clamp(1.5rem,3vw,2.2rem);color:var(--cream);">Search Results</h1>
+        <p style="color:var(--parchment);margin:0;">
+            Showing results for: <em>"{{ $query }}"</em>
+        </p>
     </div>
+</div>
+
+<div class="container py-5">
+    {{-- Search form --}}
+    <form action="{{ route('products.search') }}" method="GET" class="d-flex gap-2 mb-5" style="max-width:500px;">
+        <input type="text" name="q" class="form-control" placeholder="Search books…" value="{{ $query }}">
+        <button type="submit" class="btn btn-crimson px-4">Search</button>
+    </form>
 
     @if ($products->isEmpty())
-        <div class="text-center py-5">
-            <p class="text-muted">No products found matching your search.</p>
-            <a href="{{ route('products.index') }}" class="btn btn-primary">Browse All Products</a>
+        <div class="text-center py-5"
+             style="background:var(--cream);border:2px dashed var(--parchment);border-radius:16px;">
+            <span style="font-size:3.5rem;display:block;margin-bottom:12px;opacity:0.4;">🔍</span>
+            <h3 style="color:var(--burgundy);font-family:'Playfair Display',serif;">No books found.</h3>
+            <p style="color:var(--text-muted);">Try a different search term.</p>
+            <a href="{{ route('products.index') }}" class="btn btn-outline-crimson mt-1 px-4 rounded-pill">
+                Browse All Books
+            </a>
         </div>
     @else
         <div class="row g-4">
@@ -22,34 +95,29 @@
                 @php
                     $cover = $product->photos->firstWhere('is_cover', true) ?? $product->photos->first();
                 @endphp
-                <div class="col-6 col-md-4 col-lg-3">
-                    <div class="card h-100 shadow-sm">
-                        @if ($cover)
-                            <img src="{{ asset('storage/'.$cover->path) }}" 
-                                 class="card-img-top" 
-                                 style="height: 200px; object-fit: cover;"
-                                 alt="{{ $product->title }}">
-                        @else
-                            <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
-                                <span class="display-4">📖</span>
-                            </div>
-                        @endif
-                        <div class="card-body d-flex flex-column">
-                            <h5 class="card-title">{{ $product->title }}</h5>
-                            <p class="card-text text-muted small">{{ optional($product->category)->name ?? 'Uncategorized' }}</p>
-                            <p class="card-text fw-bold text-primary">₱{{ number_format($product->price, 2) }}</p>
-                            <div class="mt-auto">
-                                <a href="{{ route('products.show', $product) }}" class="btn btn-primary btn-sm">View Details</a>
+                <div class="col-6 col-md-4 col-lg-3 d-flex reveal">
+                    <div class="ck-book-card w-100">
+                        <div class="cover-wrap">
+                            @if ($cover)
+                                <img src="{{ asset('storage/'.$cover->path) }}" alt="{{ $product->title }}">
+                            @else
+                                <div class="w-100 h-100 d-flex align-items-center justify-content-center"
+                                     style="font-size:3rem;opacity:0.35;">📚</div>
+                            @endif
+                        </div>
+                        <div class="card-body">
+                            <h5 class="book-title">{{ $product->title }}</h5>
+                            <p class="book-author mb-2">{{ optional($product->brand)->name ?? 'Unknown Author' }}</p>
+                            <div class="book-footer">
+                                <span class="book-price">₱{{ number_format($product->price, 2) }}</span>
+                                <a href="{{ route('products.show', $product) }}" class="btn-view">View →</a>
                             </div>
                         </div>
                     </div>
                 </div>
             @endforeach
         </div>
-
-        <div class="mt-4">
-            {{ $products->links() }}
-        </div>
+        <div class="mt-4">{{ $products->links() }}</div>
     @endif
 </div>
 @endsection
