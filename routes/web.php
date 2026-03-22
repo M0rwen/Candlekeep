@@ -47,6 +47,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('cart/clear', [CartController::class , 'clear'])->name('cart.clear');
 
     // Checkout
+    Route::post('checkout/prepare', [CheckoutController::class , 'prepare'])->name('checkout.prepare');
     Route::get('checkout', [CheckoutController::class , 'index'])->name('checkout.index');
     Route::post('checkout', [CheckoutController::class , 'process'])->name('checkout.process');
 

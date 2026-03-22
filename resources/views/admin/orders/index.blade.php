@@ -8,7 +8,7 @@
     <div class="d-flex gap-2">
         <form action="{{ route('admin.orders.index') }}" method="GET" class="d-flex">
             <input type="text" name="search" class="form-control form-control-sm me-2" placeholder="Search orders..." value="{{ request('search') }}">
-            <button type="submit" class="btn btn-outline-primary btn-sm">Search</button>
+            <button type="submit" class="btn btn-outline-earth btn-sm">Search</button>
         </form>
         @if(request('search'))
             <a href="{{ route('admin.orders.index') }}" class="btn btn-outline-secondary btn-sm">Clear</a>
@@ -64,8 +64,8 @@
                             <td>{{ $order->created_at->format('M d, Y') }}</td>
                             <td>
                                 <div class="btn-group btn-group-sm d-flex gap-1" role="group">
-                                    <a href="{{ route('orders.show', $order) }}" class="btn btn-outline-primary rounded">View</a>
-                                    <a href="{{ route('orders.receipt', $order) }}" class="btn btn-outline-secondary rounded">Receipt</a>
+                                    <a href="{{ route('orders.show', $order) }}" class="btn btn-outline-earth rounded">View</a>
+                                    <a href="{{ route('orders.receipt', $order) }}" class="btn btn-outline-earth rounded">Receipt</a>
                                     <form action="{{ route('admin.orders.destroy', $order) }}" method="POST" onsubmit="return confirm('WARNING: Are you sure you want to delete this order entirely?');" class="m-0 p-0">
                                         @csrf
                                         @method('DELETE')
@@ -94,7 +94,7 @@
                 <div class="text-muted">
                     Showing {{ $orders->firstItem() }} to {{ $orders->lastItem() }} of {{ $orders->total() }} orders
                 </div>
-                <div>{{ $orders->links() }}</div>
+                <div>{{ $orders->links('pagination::bootstrap-5') }}</div>
             </div>
         @endif
     </div>

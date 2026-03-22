@@ -5,7 +5,7 @@
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-4">
     <h1 class="h3 mb-0 text-earth">Edit User</h1>
-    <a href="{{ route('admin.users.index') }}" class="btn btn-sm btn-outline-secondary">← Back to List</a>
+    <a href="{{ route('admin.users.index') }}" class="btn btn-sm btn-outline-earth">← Back to List</a>
 </div>
 
 <div class="card shadow-sm border-0">

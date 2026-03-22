@@ -61,11 +61,11 @@ document.addEventListener('DOMContentLoaded', function() {
     let productChartInstance = null;
     
     // Theme Colors
-    const maroonColor = '#6b0f1a';
-    const earthColor = '#3a2e2b';
+    const maroonColor = '#8C5A3C';
+    const earthColor = '#4B2E2B';
     const bgColors = [
-        '#6b0f1a', '#8b1c2b', '#b32d3f', '#d94c60', '#f17e90',
-        '#3a2e2b', '#5c4a45', '#8a736a', '#b19990', '#d1bab1'
+        '#4B2E2B', '#6e4430', '#8C5A3C', '#a87048', '#C08552',
+        '#d4a070', '#e8c4a0', '#6b4c3b', '#9c7060', '#b89080'
     ];
 
     // Initialize charts

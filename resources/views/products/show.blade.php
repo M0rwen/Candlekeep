@@ -91,10 +91,15 @@
                                 </button>
                             </div>
                         </form>
-                        
-                        <button class="btn btn-success" onclick="buyNow({{ $product->id }})">
-                            <i class="fas fa-bolt"></i> Buy Now
-                        </button>
+                        <form action="{{ route('cart.add') }}" method="POST" class="d-inline ms-2">
+                            @csrf
+                            <input type="hidden" name="product_id" value="{{ $product->id }}">
+                            <input type="hidden" name="quantity" value="1">
+                            <input type="hidden" name="redirect_to_cart" value="1">
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-bolt"></i> Buy Now
+                            </button>
+                        </form>
                     @else
                         <button class="btn btn-secondary" disabled>
                             <i class="fas fa-times"></i> Out of Stock
@@ -227,10 +232,7 @@ function changeMainImage(imageSrc) {
     document.querySelector('.main-image img').src = imageSrc;
 }
 
-function buyNow(productId) {
-    // Redirect to checkout with product
-    window.location.href = `/checkout?product_id=${productId}`;
-}
+
 
 function editReview(reviewId) {
     // Implement edit review functionality

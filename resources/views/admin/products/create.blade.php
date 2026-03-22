@@ -83,8 +83,8 @@
         </div>
 
         <div class="mt-4 d-flex gap-2">
-            <button type="submit" class="btn btn-primary">Save</button>
-            <a href="{{ route('admin.products.index') }}" class="btn btn-outline-secondary">Cancel</a>
+            <button type="submit" class="btn btn-earth">Save</button>
+            <a href="{{ route('admin.products.index') }}" class="btn btn-outline-earth">Cancel</a>
         </div>
     </form>
 @endsection

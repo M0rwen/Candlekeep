@@ -4,7 +4,7 @@
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-4">
     <h1 class="h3 mb-0 text-earth">Trashed Products</h1>
-    <a href="{{ route('admin.products.index') }}" class="btn btn-sm btn-outline-secondary">← Back to Active Products</a>
+    <a href="{{ route('admin.products.index') }}" class="btn btn-sm btn-outline-earth">← Back to Active Products</a>
 </div>
 
 <div class="card shadow-sm border-0">
@@ -31,7 +31,7 @@
                                 <div class="d-flex justify-content-end gap-1">
                                     <form action="{{ route('admin.products.restore', $product->id) }}" method="POST">
                                         @csrf
-                                        <button type="submit" class="btn btn-sm btn-outline-success px-3">Restore</button>
+                                        <button type="submit" class="btn btn-sm btn-outline-earth px-3">Restore</button>
                                     </form>
                                     <form action="{{ route('admin.products.force-delete', $product->id) }}" method="POST" onsubmit="return confirm('WARNING: This will permanently delete the product and its images. This action cannot be undone.');">
                                         @csrf

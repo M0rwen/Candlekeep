@@ -11,14 +11,14 @@
     <style>
         /* ── Color Palette ─────────────────────────────────────── */
         :root {
-            --cream:      #FEF9E1;
-            --parchment:  #E5D0AC;
-            --crimson:    #A31D1D;
-            --burgundy:   #6D2323;
-            --text-dark:  #2c1a1d;
-            --text-muted: #7a5c5c;
-            --shadow-warm: rgba(109,35,35,0.12);
-            --shadow-deep: rgba(109,35,35,0.22);
+            --cream:      #FFF8F0;
+            --parchment:  #C08552;
+            --crimson:    #8C5A3C;
+            --burgundy:   #4B2E2B;
+            --text-dark:  #2a1a14;
+            --text-muted: #7a5c4a;
+            --shadow-warm: rgba(75,46,43,0.12);
+            --shadow-deep: rgba(75,46,43,0.22);
         }
 
         /* ── Base ─────────────────────────────────────────────── */
@@ -98,7 +98,7 @@
             transition: all 0.2s ease;
         }
         .navbar-candlekeep .btn-register:hover {
-            background: #8a1818;
+            background: #6e4430;
             transform: translateY(-2px);
             box-shadow: 0 4px 12px var(--shadow-warm);
         }
@@ -131,14 +131,14 @@
             transform: translateY(-2px);
         }
         /* legacy aliases */
-        .btn-maroon  { background-color: var(--crimson); border-color: var(--crimson); color: var(--cream); }
-        .btn-maroon:hover { background-color: var(--burgundy); border-color: var(--burgundy); color: var(--cream); transform: translateY(-2px); }
-        .btn-earth   { background-color: var(--crimson); border-color: var(--crimson); color: var(--cream); transition: all 0.2s ease; }
-        .btn-earth:hover { background-color: var(--burgundy); border-color: var(--burgundy); color: var(--cream); transform: translateY(-2px); box-shadow: 0 6px 16px var(--shadow-warm); }
+        .btn-maroon  { background-color: var(--crimson); border-color: var(--crimson); color: #FFF8F0; }
+        .btn-maroon:hover { background-color: var(--burgundy); border-color: var(--burgundy); color: #FFF8F0; transform: translateY(-2px); }
+        .btn-earth   { background-color: var(--crimson); border-color: var(--crimson); color: #FFF8F0; transition: all 0.2s ease; }
+        .btn-earth:hover { background-color: var(--burgundy); border-color: var(--burgundy); color: #FFF8F0; transform: translateY(-2px); box-shadow: 0 6px 16px var(--shadow-warm); }
         .btn-outline-earth { border: 2px solid var(--crimson); color: var(--crimson); font-weight: 600; background: transparent; transition: all 0.2s ease; }
-        .btn-outline-earth:hover { background: var(--crimson); color: var(--cream); transform: translateY(-2px); }
+        .btn-outline-earth:hover { background: var(--crimson); color: #FFF8F0; transform: translateY(-2px); }
         .btn-outline-maroon { border-color: var(--crimson); color: var(--crimson); transition: all 0.2s ease; }
-        .btn-outline-maroon:hover { background: var(--crimson); color: var(--cream); }
+        .btn-outline-maroon:hover { background: var(--crimson); color: #FFF8F0; }
 
         /* ── Cards ────────────────────────────────────────────── */
         .card {
@@ -152,8 +152,8 @@
             box-shadow: 0 12px 32px var(--shadow-warm) !important;
         }
         .card-header {
-            background: var(--parchment);
-            border-bottom: 1px solid #d4bc96;
+            background: #f5e8d8;
+            border-bottom: 1px solid #d4b896;
         }
 
         /* ── Form Inputs ──────────────────────────────────────── */
@@ -164,13 +164,13 @@
         }
         .form-control:focus, .form-select:focus {
             border-color: var(--crimson);
-            box-shadow: 0 0 0 0.2rem rgba(163,29,29,0.18);
+            box-shadow: 0 0 0 0.2rem rgba(140,90,60,0.18);
             background: #fff;
         }
 
         /* ── Hero ─────────────────────────────────────────────── */
         .hero-earth {
-            background: linear-gradient(135deg, var(--burgundy) 0%, #8a1818 55%, var(--crimson) 100%);
+            background: linear-gradient(135deg, var(--burgundy) 0%, #6e4430 55%, var(--crimson) 100%);
             color: var(--cream);
         }
 

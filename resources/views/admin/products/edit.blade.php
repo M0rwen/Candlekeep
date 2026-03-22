@@ -114,8 +114,8 @@
             </div>
 
             <div class="text-end">
-                <a href="{{ route('admin.products.index') }}" class="btn btn-outline-secondary me-2">Cancel</a>
-                <button type="submit" class="btn btn-maroon px-5">Update Product</button>
+                <a href="{{ route('admin.products.index') }}" class="btn btn-outline-earth me-2">Cancel</a>
+                <button type="submit" class="btn btn-earth px-5">Update Product</button>
             </div>
         </form>
     </div>

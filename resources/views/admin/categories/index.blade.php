@@ -32,7 +32,7 @@
                             </td>
                             <td class="text-end pe-4">
                                 <div class="d-flex justify-content-end gap-1">
-                                    <a href="{{ route('admin.categories.edit', $category) }}" class="btn btn-sm btn-outline-primary px-2 py-1">Edit</a>
+                                    <a href="{{ route('admin.categories.edit', $category) }}" class="btn btn-sm btn-outline-earth px-2 py-1">Edit</a>
                                     
                                     <form action="{{ route('admin.categories.destroy', $category) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this category?');">
                                         @csrf

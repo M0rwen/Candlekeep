@@ -173,10 +173,15 @@ class ProductController extends Controller
             'file' => ['required', 'file', 'mimes:xlsx,xls,csv'],
         ]);
 
-        Excel::import(new ProductImport, $request->file('file'));
+        try {
+            Excel::import(new ProductImport, $request->file('file'));
+        } catch (\Exception $e) {
+            return redirect()->route('admin.products.index')
+                ->with('error', 'Import failed: ' . $e->getMessage());
+        }
 
         return redirect()->route('admin.products.index')
-            ->with('success', 'Products imported successfully.');
+            ->with('success', 'Products imported. Existing records were updated; new ones were created.');
     }
 }
 

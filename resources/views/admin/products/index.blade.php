@@ -6,10 +6,10 @@
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h1 class="h3 mb-0">Products</h1>
         <div class="d-flex gap-2">
-            <a href="{{ route('admin.products.trash') }}" class="btn btn-outline-secondary btn-sm">
+            <a href="{{ route('admin.products.trash') }}" class="btn btn-outline-earth btn-sm">
                 View Trash
             </a>
-            <a href="{{ route('admin.products.create') }}" class="btn btn-sm btn-primary">
+            <a href="{{ route('admin.products.create') }}" class="btn btn-sm btn-earth">
                 + Add Product
             </a>
         </div>
@@ -24,7 +24,7 @@
                     <input type="file" name="file" id="file" class="form-control" accept=".xlsx,.xls,.csv" required>
                 </div>
                 <div class="col-md-auto">
-                    <button type="submit" class="btn btn-success">
+                    <button type="submit" class="btn btn-earth">
                         Import
                     </button>
                 </div>
@@ -66,7 +66,7 @@
                             <td>{{ $product->created_at?->format('Y-m-d') }}</td>
                             <td>
                                 <div class="d-flex gap-1">
-                                    <a href="{{ route('admin.products.edit', $product) }}" class="btn btn-sm btn-outline-primary">
+                                    <a href="{{ route('admin.products.edit', $product) }}" class="btn btn-sm btn-outline-earth">
                                         Edit
                                     </a>
                                     <form action="{{ route('admin.products.destroy', $product) }}" method="POST" onsubmit="return confirm('Move this product to trash?');">
@@ -83,8 +83,8 @@
                     </tbody>
                 </table>
             </div>
-            <div class="mt-3">
-                {{ $products->links() }}
+            <div class="mt-3 d-flex justify-content-end">
+                {{ $products->links('pagination::bootstrap-5') }}
             </div>
         </div>
     </div>
@@ -92,7 +92,10 @@
 
 @push('scripts')
     <script>
-        new DataTable('#products-table');
+        new DataTable('#products-table', {
+            paging: false,
+            info: false
+        });
     </script>
 @endpush
 

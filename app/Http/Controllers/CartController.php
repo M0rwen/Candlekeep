@@ -60,6 +60,10 @@ class CartController extends Controller
 
         Session::put('cart', $cart);
 
+        if ($request->has('redirect_to_cart')) {
+            return redirect()->route('cart.index')->with('success', 'Product added to cart!');
+        }
+
         return back()->with('success', 'Product added to cart successfully!');
     }
 
