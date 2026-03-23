@@ -101,8 +101,9 @@
                             @if ($cover)
                                 <img src="{{ asset('storage/'.$cover->path) }}" alt="{{ $product->title }}">
                             @else
-                                <div class="w-100 h-100 d-flex align-items-center justify-content-center"
-                                     style="font-size:3rem;opacity:0.35;">📚</div>
+                                <div class="w-100 h-100 d-flex align-items-center justify-content-center" style="opacity:0.35; color:var(--burgundy);">
+                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                                </div>
                             @endif
                         </div>
                         <div class="card-body">

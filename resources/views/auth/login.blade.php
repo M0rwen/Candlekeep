@@ -13,8 +13,16 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(160deg, var(--cream) 0%, var(--parchment) 100%);
+    background: linear-gradient(-45deg, var(--cream), var(--parchment), #e8d9c0, #eedabb);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
     padding: 48px 16px;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
 }
 .login-card {
     background: var(--cream);
@@ -100,7 +108,11 @@
 <div class="login-page">
     <div class="login-card">
 
-        <span class="logo-icon">📚</span>
+        <span class="logo-icon" style="color:var(--burgundy);">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+            </svg>
+        </span>
         <h2>Welcome Back</h2>
 
         @if ($errors->any())

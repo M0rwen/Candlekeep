@@ -73,14 +73,165 @@
     box-shadow: none;
 }
 
-/* ── Floating Books SVG ──────────────────────────────────── */
-@keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50%       { transform: translateY(-12px); }
+/* ── Hero Carousel ───────────────────────────────────────── */
+@keyframes slideCarousel {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(-50%)); }
 }
-.books-illustration {
-    animation: float 3s ease-in-out infinite;
-    opacity: 0.92;
+.hero-carousel-container {
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+    padding: 20px 0;
+    margin-top: 3rem;
+}
+.hero-carousel-container::before,
+.hero-carousel-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 80px;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+.hero-carousel-container::before {
+    left: 0;
+    background: linear-gradient(to right, var(--burgundy) 0%, transparent 100%);
+}
+.hero-carousel-container::after {
+    right: 0;
+    background: linear-gradient(to left, var(--burgundy) 0%, transparent 100%);
+}
+.hero-carousel-track {
+    display: flex;
+    gap: 1.5rem;
+    animation: slideCarousel 40s linear infinite;
+    width: max-content;
+}
+.hero-carousel-track:hover {
+    animation-play-state: paused;
+}
+.hero-carousel-item {
+    width: 140px;
+    height: 200px;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.25);
+    transition: transform 0.3s ease;
+    background: var(--cream);
+    flex-shrink: 0;
+}
+.hero-carousel-item:hover {
+    transform: translateY(-8px);
+}
+.hero-carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.hero-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--parchment), #e0ad83);
+    color: var(--burgundy);
+    padding: 10px;
+    text-align: center;
+    white-space: normal;
+}
+.hero-placeholder svg {
+    margin-bottom: 8px;
+    opacity: 0.8;
+}
+
+/* ── Showcase Carousel ───────────────────────────────────── */
+.showcase-section {
+    background: var(--cream);
+    padding: 60px 0 20px;
+    overflow: hidden;
+}
+.showcase-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+.showcase-header h2 {
+    color: var(--burgundy);
+    font-size: 2rem;
+    font-weight: 700;
+    font-family: 'Playfair Display', serif;
+}
+.showcase-carousel-container {
+    overflow: hidden;
+    position: relative;
+    white-space: nowrap;
+    padding: 20px 0 40px;
+}
+.showcase-carousel-track {
+    display: flex;
+    gap: 2rem;
+    animation: slideCarousel 50s linear infinite;
+    width: max-content;
+}
+.showcase-carousel-track:hover {
+    animation-play-state: paused;
+}
+.showcase-card {
+    width: 260px;
+    white-space: normal;
+    background: #fff;
+    border: 1px solid var(--parchment);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+.showcase-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 24px rgba(109,35,35,0.12);
+    color: inherit;
+}
+.showcase-card .cover-wrap {
+    height: 300px;
+    width: 100%;
+    background: #fdfaf5;
+}
+.showcase-info {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+.showcase-info .title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--burgundy);
+    font-size: 1.1rem;
+    margin-bottom: 4px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.showcase-info .author {
+    color: var(--crimson);
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+}
+.showcase-info .price {
+    margin-top: auto;
+    font-weight: 700;
+    color: var(--crimson);
+    font-size: 1.15rem;
 }
 
 /* ── Filters sidebar ─────────────────────────────────────── */
@@ -251,16 +402,16 @@
 {{-- ══════════════════ HERO ══════════════════ --}}
 <header class="ck-hero">
     <div class="container position-relative z-1">
-        <div class="row align-items-center g-5">
-            <div class="col-lg-7">
+        <div class="row align-items-center mb-4">
+            <div class="col-lg-12 text-center">
                 <h1 class="hero-heading">Welcome to<br>Candlekeep Bookstore</h1>
-                <p class="tagline hero-tagline mt-3 mb-5">
-                    Discover your next favourite read. Curated books for every kind of reader — from timeless classics to hidden gems.
+                <p class="tagline hero-tagline mt-3 mb-5 mx-auto" style="max-width: 600px;">
+                    Discover your next favourite read. Curated books for every kind of reader, from timeless classics to hidden gems.
                 </p>
-                <div class="hero-search">
+                <div class="hero-search d-flex justify-content-center">
                     <form action="{{ route('home') }}" method="GET"
                           class="d-flex hero-search-form"
-                          style="max-width: 560px;">
+                          style="max-width: 560px; width: 100%;">
                         <input type="text" name="search"
                                class="form-control form-control-lg"
                                placeholder="Search by title, author, or category…"
@@ -269,52 +420,118 @@
                     </form>
                 </div>
             </div>
-            <div class="col-lg-5 d-none d-lg-flex justify-content-center">
-                {{-- Floating SVG Bookshelf Illustration --}}
-                <svg class="books-illustration" width="280" height="260"
-                     viewBox="0 0 280 260" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Shelf plank -->
-                    <rect x="10" y="210" width="260" height="14" rx="4" fill="#E5D0AC" opacity="0.7"/>
-                    <!-- Book 1 (tall red) -->
-                    <rect x="30" y="130" width="34" height="80" rx="3" fill="#A31D1D"/>
-                    <rect x="30" y="130" width="8"  height="80" rx="2" fill="#7a1515"/>
-                    <rect x="34" y="148" width="24" height="3"  rx="1" fill="#FEF9E1" opacity="0.8"/>
-                    <rect x="34" y="158" width="18" height="3"  rx="1" fill="#FEF9E1" opacity="0.5"/>
-                    <!-- Book 2 (short burgundy) -->
-                    <rect x="70" y="155" width="28" height="55" rx="3" fill="#6D2323"/>
-                    <rect x="70" y="155" width="7"  height="55" rx="2" fill="#4a1818"/>
-                    <rect x="74" y="170" width="18" height="2"  rx="1" fill="#E5D0AC" opacity="0.8"/>
-                    <!-- Book 3 (cream / light) -->
-                    <rect x="104" y="140" width="30" height="70" rx="3" fill="#FEF9E1"/>
-                    <rect x="104" y="140" width="7"  height="70" rx="2" fill="#E5D0AC"/>
-                    <rect x="108" y="158" width="20" height="3"  rx="1" fill="#A31D1D" opacity="0.7"/>
-                    <rect x="108" y="167" width="14" height="2"  rx="1" fill="#A31D1D" opacity="0.4"/>
-                    <!-- Book 4 (parchment tan) -->
-                    <rect x="140" y="148" width="32" height="62" rx="3" fill="#C8A97A"/>
-                    <rect x="140" y="148" width="8"  height="62" rx="2" fill="#a88860"/>
-                    <rect x="145" y="165" width="20" height="3"  rx="1" fill="#FEF9E1" opacity="0.7"/>
-                    <!-- Book 5 (dark red tall) -->
-                    <rect x="178" y="118" width="30" height="92" rx="3" fill="#8a1818"/>
-                    <rect x="178" y="118" width="7"  height="92" rx="2" fill="#6D2323"/>
-                    <rect x="182" y="138" width="18" height="3"  rx="1" fill="#FEF9E1" opacity="0.8"/>
-                    <rect x="182" y="148" width="14" height="2"  rx="1" fill="#FEF9E1" opacity="0.5"/>
-                    <rect x="182" y="156" width="20" height="2"  rx="1" fill="#FEF9E1" opacity="0.5"/>
-                    <!-- Book 6 (wide parchment) -->
-                    <rect x="214" y="162" width="38" height="48" rx="3" fill="#E5D0AC"/>
-                    <rect x="214" y="162" width="9"  height="48" rx="2" fill="#C8A97A"/>
-                    <rect x="220" y="178" width="26" height="3"  rx="1" fill="#6D2323" opacity="0.7"/>
-                    <!-- Tiny stacked books on top of book 5 -->
-                    <rect x="176" y="105" width="34" height="13" rx="2" fill="#A31D1D" opacity="0.6"/>
-                    <rect x="178" y="96"  width="30" height="10" rx="2" fill="#6D2323" opacity="0.5"/>
-                    <!-- Decorative sparkles -->
-                    <circle cx="250" cy="80"  r="3" fill="#FEF9E1" opacity="0.5"/>
-                    <circle cx="20"  cy="100" r="2" fill="#E5D0AC" opacity="0.45"/>
-                    <circle cx="140" cy="60"  r="2.5" fill="#FEF9E1" opacity="0.4"/>
-                </svg>
+        </div>
+
+        <!-- Auto-scrolling Book Carousel -->
+        <div class="hero-carousel-container hero-search">
+            <div class="hero-carousel-track" style="gap: 0;">
+                <div class="d-flex" style="gap: 1.5rem; padding-right: 1.5rem;">
+                    @if(count($products->items()) > 0)
+                        @for($i=0; $i < 4; $i++)
+                            @foreach($products->items() as $product)
+                                <a href="{{ route('products.show', $product) }}" class="hero-carousel-item" aria-label="{{ $product->title }}">
+                                    @php $c = $product->photos->firstWhere('is_cover', true) ?? $product->photos->first(); @endphp
+                                    @if($c)
+                                        <img src="{{ asset('storage/'.$c->path) }}" alt="{{ $product->title }}" loading="lazy">
+                                    @else
+                                        <div class="hero-placeholder">
+                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                                        </div>
+                                    @endif
+                                </a>
+                            @endforeach
+                        @endfor
+                    @endif
+                </div>
+                <div class="d-flex" style="gap: 1.5rem; padding-right: 1.5rem;">
+                    @if(count($products->items()) > 0)
+                        @for($i=0; $i < 4; $i++)
+                            @foreach($products->items() as $product)
+                                <a href="{{ route('products.show', $product) }}" class="hero-carousel-item" aria-label="{{ $product->title }}">
+                                    @php $c = $product->photos->firstWhere('is_cover', true) ?? $product->photos->first(); @endphp
+                                    @if($c)
+                                        <img src="{{ asset('storage/'.$c->path) }}" alt="{{ $product->title }}" loading="lazy">
+                                    @else
+                                        <div class="hero-placeholder">
+                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                                        </div>
+                                    @endif
+                                </a>
+                            @endforeach
+                        @endfor
+                    @endif
+                </div>
             </div>
         </div>
     </div>
 </header>
+
+{{-- ══════════════════ SHOWCASE CAROUSEL ══════════════════ --}}
+<section class="showcase-section">
+    <div class="container-fluid px-0">
+        <div class="showcase-header">
+            <h2>Our Collection</h2>
+            <p style="color:var(--text-muted);">Explore our latest and most popular selections sliding endlessly.</p>
+        </div>
+        <div class="showcase-carousel-container">
+            <div class="showcase-carousel-track" style="gap: 0;">
+                <div class="d-flex" style="gap: 2rem; padding-right: 2rem;">
+                    @if(count($products->items()) > 0)
+                        @for($i=0; $i < 3; $i++)
+                            @foreach($products->items() as $product)
+                                <a href="{{ route('products.show', $product) }}" class="showcase-card">
+                                    <div class="cover-wrap">
+                                        @php $c = $product->photos->firstWhere('is_cover', true) ?? $product->photos->first(); @endphp
+                                        @if($c)
+                                            <img src="{{ asset('storage/'.$c->path) }}" alt="{{ $product->title }}" loading="lazy">
+                                        @else
+                                            <div class="hero-placeholder w-100 h-100">
+                                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                                                <span class="small fw-semibold mt-2">{{ Str::limit($product->title, 20) }}</span>
+                                            </div>
+                                        @endif
+                                    </div>
+                                    <div class="showcase-info">
+                                        <h3 class="title" title="{{ $product->title }}">{{ $product->title }}</h3>
+                                        <div class="author">{{ optional($product->brand)->name ?? 'Unknown Author' }}</div>
+                                        <div class="price">₱{{ number_format($product->price, 2) }}</div>
+                                    </div>
+                                </a>
+                            @endforeach
+                        @endfor
+                    @endif
+                </div>
+                <div class="d-flex" style="gap: 2rem; padding-right: 2rem;">
+                    @if(count($products->items()) > 0)
+                        @for($i=0; $i < 3; $i++)
+                            @foreach($products->items() as $product)
+                                <a href="{{ route('products.show', $product) }}" class="showcase-card">
+                                    <div class="cover-wrap">
+                                        @php $c = $product->photos->firstWhere('is_cover', true) ?? $product->photos->first(); @endphp
+                                        @if($c)
+                                            <img src="{{ asset('storage/'.$c->path) }}" alt="{{ $product->title }}" loading="lazy">
+                                        @else
+                                            <div class="hero-placeholder w-100 h-100">
+                                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                                                <span class="small fw-semibold mt-2">{{ Str::limit($product->title, 20) }}</span>
+                                            </div>
+                                        @endif
+                                    </div>
+                                    <div class="showcase-info">
+                                        <h3 class="title" title="{{ $product->title }}">{{ $product->title }}</h3>
+                                        <div class="author">{{ optional($product->brand)->name ?? 'Unknown Author' }}</div>
+                                        <div class="price">₱{{ number_format($product->price, 2) }}</div>
+                                    </div>
+                                </a>
+                            @endforeach
+                        @endfor
+                    @endif
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
 
 {{-- ══════════════════ BOOKS SECTION ══════════════════ --}}
 <section id="featured" class="py-5" style="background:var(--cream);">
@@ -435,8 +652,9 @@
                                             <img src="{{ asset('storage/'.$cover->path) }}"
                                                  alt="{{ $product->title }}">
                                         @else
-                                            <div class="w-100 h-100 d-flex align-items-center justify-content-center"
-                                                 style="font-size:3rem;opacity:0.4;">📚</div>
+                                            <div class="w-100 h-100 d-flex align-items-center justify-content-center" style="opacity:0.4; color:var(--burgundy);">
+                                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                                            </div>
                                         @endif
                                         @if($product->stock <= 5 && $product->stock > 0)
                                             <span class="badge position-absolute top-0 end-0 m-2"

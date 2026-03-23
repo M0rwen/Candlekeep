@@ -234,7 +234,12 @@
 
 <nav class="navbar navbar-expand-lg navbar-dark navbar-admin sticky-top">
     <div class="container-fluid px-4">
-        <a class="navbar-brand" href="{{ route('home') }}">📚 Candlekeep Admin</a>
+        <a class="navbar-brand d-flex align-items-center gap-2" href="{{ route('home') }}">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+            </svg>
+            Candlekeep Admin
+        </a>
         <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#adminNav"
                 aria-controls="adminNav" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>

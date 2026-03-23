@@ -266,8 +266,11 @@
 {{-- ══════════════════ NAVBAR ══════════════════ --}}
 <nav class="navbar navbar-expand-lg navbar-dark navbar-candlekeep sticky-top">
     <div class="container">
-        <a class="navbar-brand" href="{{ route('home') }}">
-            📚 Candlekeep
+        <a class="navbar-brand d-flex align-items-center gap-2" href="{{ route('home') }}">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="navbar-logo-icon">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+            </svg>
+            Candlekeep
         </a>
         <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
                 data-bs-target="#navbarNav" aria-controls="navbarNav"
@@ -347,9 +350,14 @@
         <div class="row g-5">
             {{-- About --}}
             <div class="col-md-4">
-                <h5>📚 Candlekeep Bookstore</h5>
+                <h5 class="d-flex align-items-center gap-2">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+                    </svg>
+                    Candlekeep Bookstore
+                </h5>
                 <p style="color:var(--parchment);font-size:0.9rem;line-height:1.7;">
-                    A curated haven for book lovers. We believe every reader deserves the perfect book — and a warm place to discover it.
+                    A curated haven for book lovers. We believe every reader deserves the perfect book, and a warm place to discover it.
                 </p>
             </div>
             {{-- Quick Links --}}
@@ -372,9 +380,9 @@
             <div class="col-md-4">
                 <h5>Contact</h5>
                 <ul>
-                    <li style="color:var(--parchment);font-size:0.92rem;">📍 123 Library Lane, Candlekeep</li>
-                    <li style="color:var(--parchment);font-size:0.92rem;">📧 <a href="mailto:hello@candlekeep.test">hello@candlekeep.test</a></li>
-                    <li style="color:var(--parchment);font-size:0.92rem;">🕐 Mon–Sat: 9am – 8pm</li>
+                    <li style="color:var(--parchment);font-size:0.92rem;">📍 Paranaque City, Metro Manila, Philippines</li>
+                    <li style="color:var(--parchment);font-size:0.92rem;">📧 <a href="mailto:contactus@candlekeep.com">contactus@candlekeep.com</a></li>
+                    <li style="color:var(--parchment);font-size:0.92rem;">🕐 Mon-Sat: 9am - 8pm</li>
                 </ul>
             </div>
         </div>
