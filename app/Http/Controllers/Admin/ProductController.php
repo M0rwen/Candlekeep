@@ -174,14 +174,15 @@ class ProductController extends Controller
         ]);
 
         try {
-            Excel::import(new ProductImport, $request->file('file'));
+            $import = new ProductImport;
+            Excel::import($import, $request->file('file'));
         } catch (\Exception $e) {
             return redirect()->route('admin.products.index')
                 ->with('error', 'Import failed: ' . $e->getMessage());
         }
 
         return redirect()->route('admin.products.index')
-            ->with('success', 'Products imported. Existing records were updated; new ones were created.');
+            ->with('success', "Import complete. Added: {$import->addedCount} | Rejected (already exist): {$import->rejectedCount}");
     }
 }
 

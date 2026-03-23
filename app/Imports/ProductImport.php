@@ -12,6 +12,8 @@ use Maatwebsite\Excel\Concerns\WithHeadingRow;
 
 class ProductImport implements ToCollection, WithHeadingRow
 {
+    public int $addedCount = 0;
+    public int $rejectedCount = 0;
     /**
      * Process the entire sheet as a collection so we can use
      * updateOrCreate (upsert) instead of always inserting new rows.
@@ -45,13 +47,18 @@ class ProductImport implements ToCollection, WithHeadingRow
                 );
             }
 
-            // ── 4. Upsert: match on title + brand_id ─────────────────────
-            //    If the product exists → update its fields.
+            // ── 4. Upsert/Reject: match on title ──────────────
+            //    If the product exists → reject it (skip).
             //    If it doesn't exist  → create it with a fresh slug.
             $existing = Product::withTrashed()
                 ->where('title', $title)
-                ->where('brand_id', $brand->id)
                 ->first();
+
+            if ($existing) {
+                // Reject existing book
+                $this->rejectedCount++;
+                continue;
+            }
 
             $attributes = [
                 'description' => $row['description'] ?? null,
@@ -64,18 +71,12 @@ class ProductImport implements ToCollection, WithHeadingRow
                 'brand_id'    => $brand->id,
             ];
 
-            if ($existing) {
-                // Restore if soft-deleted, then update
-                if ($existing->trashed()) {
-                    $existing->restore();
-                }
-                $existing->update($attributes);
-            } else {
-                Product::create(array_merge($attributes, [
-                    'title' => $title,
-                    'slug'  => Str::slug($title) . '-' . Str::random(6),
-                ]));
-            }
+            Product::create(array_merge($attributes, [
+                'title' => $title,
+                'slug'  => Str::slug($title) . '-' . Str::random(6),
+            ]));
+
+            $this->addedCount++;
         }
     }
 }
